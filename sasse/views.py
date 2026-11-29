@@ -1114,8 +1114,7 @@ def noten_einzelfahren_import(request, jahr, wettkampf, disziplin, posten):
     if request.method == 'POST':
         form = EinzelfahrenNotenUploadFileForm(request.POST, request.FILES)
         if form.is_valid():
-            success, failed = eai_noten.load_pfeiler(w, d, p,
-                    request.FILES['noten'])
+            success, failed = eai_noten.load_posten_from_csv(w, d, p, request.FILES['noten'])
     else:
         form = EinzelfahrenNotenUploadFileForm()
     total = success + len(failed)
