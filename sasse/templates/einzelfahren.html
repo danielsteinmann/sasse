@@ -35,10 +35,9 @@
           <a href="{% url 'zeiten_einzelfahren_import' wettkampf.jahr wettkampf.name disziplin.name posten.name %}">Import</a>
         {% endif %}
         {% endif %})
-        {% else %}{% if 'Felsen' in posten.postenart.name %}
+        {% else %}
         {% if user.is_authenticated %}
         ( <a href="{% url 'noten_einzelfahren_import' wettkampf.jahr wettkampf.name disziplin.name posten.name %}">Import</a> )
-        {% endif %}
         {% endif %}
         {% endif %}<br>
       {% empty %}
